@@ -1,0 +1,64 @@
+# H800 GPU 高性能配置
+# 实际主实验: backbone 200 epoch + RLPH 100 epoch
+# 预计全部消融 (5 ratio × 3 seed): ~2.5 小时
+
+data:
+  dataset: cifar10
+  data_dir: ./data
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 4
+  random_label_ratio: 0.5
+
+model:
+  backbone: resnet18
+  num_classes: 10
+  pretrained: false
+
+rlph:
+  probe_layers:
+    - layer1
+    - layer2
+    - layer3
+    - layer4
+  hidden_dim: 256
+  num_random_classes: 10
+
+backbone_training:
+  epochs: 200
+  batch_size: 1024
+  optimizer: sgd
+  lr: 0.4              # 线性缩放: base_lr(0.1) × batch_size(1024) / 256
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  scheduler: cosine_warmup
+  warmup_epochs: 5
+
+rlph_training:
+  epochs: 100
+  batch_size: 256
+  optimizer: adam
+  lr: 1.0e-3
+  weight_decay: 0.0
+  freeze_backbone: true
+
+runtime:
+  amp: true
+  amp_dtype: bfloat16
+  channels_last: true
+  tf32: true
+  cudnn_benchmark: true
+  non_blocking: true
+  deterministic: false
+
+experiment:
+  seed: 42
+  output_dir: ./experiments/h800
+  save_frequency: 20
+  log_frequency: 1
+
+ablation:
+  random_label_ratios: [0.0, 0.25, 0.5, 0.75, 1.0]
+  backbones: [resnet18]
+  seeds: [42, 123, 456]

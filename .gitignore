@@ -1,0 +1,38 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and experiment outputs
+/experiments/
+/data/
+.pytest_tmp/
+h800_run_src.tar.gz
+*.pt
+*.pth
+*.ckpt
+
+# Local/agent working files
+.claude/
+.playwright-mcp/
+.pytest_cache/
+AGENTS.md
+CLAUDE.md
+superpowers.config.md
+docs/superpowers/
+rlph-academic-defense-ppt/
+docs/papers/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual env
+venv/
+.env/
+.venv/
